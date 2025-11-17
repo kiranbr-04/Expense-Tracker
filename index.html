@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔥 LOGIN REDIRECT SCRIPT -->
+<script>
+  const user = localStorage.getItem("loggedUser");
+  if (!user) {
+    window.location.href = "login.html";
+  }
+</script>
+<!-- END LOGIN REDIRECT -->
+
+  <div class="tracker">
+    <h1>Expense Tracker</h1>
+
+    <div class="form-section">
+      <select id="category">
+        <option value="Food">Food</option>
+        <option value="Rent">Rent</option>
+        <option value="Transport">Transport</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="text" id="type" placeholder="Type (Optional)">
+      <input type="number" id="amount" placeholder="Amount (₹)" step="0.01">
+      <input type="date" id="date">
+      <button id="addExpense">Add Expense</button>
+    </div>
+
+    <div class="view-controls">
+      <button id="viewToggle" class="view-toggle">View Month/Day</button>
+      <button id="resetPage" class="reset-btn">Reset</button>
+
+      <button id="downloadPDF" class="view-toggle" style="background:#c0d70c;color:white;">
+        Download PDF
+      </button>
+
+      <div id="filterPanel" class="filter-panel" role="dialog">
+        <div class="filter-row">
+          <label for="monthSelect">Month</label>
+          <select id="monthSelect"></select>
+        </div>
+        <div class="filter-row">
+          <label for="daySelect">Day</label>
+          <input type="date" id="daySelect">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable"></tbody>
+      </table>
+    </div>
+
+    <div class="summary">
+      <div>Total Expense: <span class="currency">₹</span><span id="total">0</span></div>
+      <div>Highest Category: <span id="highest">None</span></div>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="expenseChart"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

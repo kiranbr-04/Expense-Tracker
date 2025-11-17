@@ -1,0 +1,144 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* MAIN LAYOUT */
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 15px;
+}
+
+/* CONTAINER */
+.login-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* LOGIN CARD */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 40px 30px;
+  border-radius: 18px;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* TITLES */
+.title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #e5e7eb;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+/* INPUTS */
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: #1e293b;
+  color: white;
+  font-size: 15px;
+}
+
+/* BUTTON */
+.btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #0f172a;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #0ea5e9;
+}
+
+/* -----------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------ */
+
+/* SMALL PHONES (Below 380px) */
+@media (max-width: 380px) {
+  .login-card {
+    padding: 30px 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .input {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+/* TABLETS (600px - 900px) */
+@media (min-width: 600px) and (max-width: 900px) {
+  .login-card {
+    max-width: 420px;
+    padding: 45px 35px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+
+  .btn {
+    font-size: 17px;
+  }
+}
+
+/* LARGE SCREENS (1200px+) */
+@media (min-width: 1200px) {
+  .login-card {
+    max-width: 420px;
+    padding: 45px 35px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
